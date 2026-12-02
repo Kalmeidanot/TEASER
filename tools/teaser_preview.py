@@ -28,6 +28,8 @@ def document(index, modal, title):
         dialog = one(r'<dialog\b[^>]* id="modal-' + modal + r'"[^>]*>(.*?)</dialog>', index)
         norwegian, english = one(r'<div class="lang-no">(.*?)</div>\s*<div class="lang-en">(.*?)</div>', dialog)
         body = norwegian + '<details lang="en"><summary>English</summary>' + english + '</details>'
+        if modal == "contact":
+            body += one(r'(<address data-company-contact>.*?</address>)', dialog)
         body = body.replace('href="#" data-modal="modal-privacy"', 'href="/personvern/"')
     else:
         body = '<p>' + one(r'<p [^>]*data-i18n="s4_lede"[^>]*>(.*?)</p>', index) + '</p>'
