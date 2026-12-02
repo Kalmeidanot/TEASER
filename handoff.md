@@ -7,7 +7,7 @@ Branch: `master` — repo: https://github.com/Kalmeidanot/TEASER.git
 
 ## Hva er dette?
 
-En teaser-landingsside for **PokeDecks** — norsk markedsplass for samlere av Pokémon-byttekort. Siden publiseres midlertidig på `pokedecks.no` og byttes ut med hovedprosjektet ved lansering (sommer 2026).
+En teaser-landingsside for **PokeDecks** — norsk markedsplass for samlere av Pokémon-byttekort. Siden publiseres midlertidig på `pokedecks.no` og byttes ut med hovedprosjektet ved lansering (dato avventes).
 
 Siden er **ren HTML/CSS/JS** — ingen build-steg, ingen dependencies, ingen server å drifte.
 
@@ -223,4 +223,12 @@ Legg inn e-postadressen du vil varsles på. Da får du en e-post for hver nye p�
 
 - Teaser-siden er midlertidig på `pokedecks.no`. Domenet flyttes til hovedprosjektet etter lansering.
 - Hovedprosjektet (selve markedsplassen) er under planlegging — dette repoet er uavhengig av det.
-- Lansering planlagt sommer 2026.
+- Offentlig lanseringsdato avventes.
+
+## Godkjenning og lokal forhåndsvisning · 02.12.2026
+
+Kjør `python tools/teaser_preview.py <ny-midlertidig-mappe>` på kandidatgrenen og deretter `python -m http.server --bind 127.0.0.1 --directory <ny-midlertidig-mappe>`. Verktøyet lager kun et lokalt statisk nettsted fra publiserbare filer. Fem offentlige stier viser dagens informasjon om påmeldingssiden. Skjemaets egen personvernmodal er bevart. Test med mobil og desktop uten nettinnsending.
+
+Markedsplassens seks eiergodkjente tekster (vilkår, personvern, nettleserlagring 2.0, generelle Giveaway-vilkår 1.0, Kontakt og Om oss) må hentes fra verifisert kilde i hovedprosjektet før denne kandidaten kan brukes i Vipps-portalen. Teaserinformasjonen om lanseringsvarsel skal fortsatt nås direkte fra skjemaet. Vis status og faktisk ikrafttredelse separat for de nye tekstene. Henvisninger på teaseren gir ingen lodd.
+
+Før publisering kontrollerer nettstedansvarlig det faktiske Netlify-nettstedet, produksjonsgren, automatisk publisering av grener/PR-er og sist publiserte deploy-ID. Sammenlign kilden og avstem ucommittet teaserarbeid med eier. Etter eksplisitt vedtak publiseres bare den lokalt kontrollerte statiske katalogen til eksisterende nettsted. Behold deploy-ID for forrige offentlig versjon. Ved avvik velges dette eksisterende deployet tilbake i Netlify uten å endre skjema eller slette innsendinger. Kontroller fra eksternt nett at hver endelige adresse gir HTTP 200 med riktig synlig innhold og versjon. Registrer først deretter vilkårs- og personvernadressen i Vipps-portalen.
