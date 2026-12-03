@@ -227,6 +227,10 @@ Legg inn e-postadressen du vil varsles på. Da får du en e-post for hver nye p�
 
 ## Kontrollert statisk kandidat · 2. desember 2026
 
+**Revisjon 3. desember.** Markedsplassens personvernerklæring er 2.1. Eiers daterte tillegg har SHA-256 `851738a3c504549cd25b1c6444e8fde1f631f09e209a9ad65372cd22e40ddc02`. Vilkår for handel er fortsatt 2.0. Begge telefonnumrene og post@pokedecks.no er bekreftet. Påmeldingsmodalen beskriver fortsatt den aktive teaseren.
+
+Dette prosjektet henter fra GitHub og har låst automatisk publisering. En gjennomgang med `[skip netlify]` laster ingen statisk pakke opp. Git-roten er kildekode. Publiser bare den kontrollerte utmappen på det eksisterende prosjektet etter egen godkjenning. Ved manuell opplasting med Netlifys CLI eller API skal prosjekt-ID, publisert deploy, lås og innholdsmanifest avstemmes. Bruk tidligere deploy-ID for rollback. [Netlifys deploymetoder](https://docs.netlify.com/deploy/create-deploys/)
+
 De seks markedsplassdokumentene ligger i `tools/approved-legal.json`, et byteidentisk uttrekk fra hovedprosjektets `app/apps/web/src/pages/approved-legal.json`. Kildehash for eiers Markdown er `944068739b9539ab47a73ca5ccae0e8b3d037d7050ec3f7493f44c3c9ed32432`. Ved oppdatering kjøres `python app/scripts/approved-legal.py --check` i hovedprosjektet. Kopier deretter kontrollert JSON og sammenlign SHA-256 for de to JSON-filene.
 
 Bygg med `python tools/teaser_preview.py <ny-midlertidig-mappe>`. Prøv med `python -m http.server --bind 127.0.0.1 --directory <ny-midlertidig-mappe>`. Åpne alle seks stier direkte og gjennom footeren i mobil- og desktopbredde. Kontroller at skjemaets personvernmodal fortsatt beskriver lanseringsvarsler. Prøven krever ingen innsending. Kontakt og betjening av de to oppgitte telefonnumrene må avstemmes før publisering.

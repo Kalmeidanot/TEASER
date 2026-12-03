@@ -63,6 +63,8 @@ def build(target):
     documents = json.loads((ROOT / "tools/approved-legal.json").read_text(encoding="utf8"))
     if documents["sourceSha256"] != "944068739b9539ab47a73ca5ccae0e8b3d037d7050ec3f7493f44c3c9ed32432":
         raise ValueError("Unexpected marketplace text version")
+    if documents.get("privacyAddendumSha256") != "851738a3c504549cd25b1c6444e8fde1f631f09e209a9ad65372cd22e40ddc02":
+        raise ValueError("Unexpected marketplace privacy revision")
     if set(documents["pages"]) != {*ROUTES, "giveaway-vilkar"}:
         raise ValueError("Expected six marketplace texts")
     pages = {route: document(index, *ROUTES.get(route, (None, None)), market)
