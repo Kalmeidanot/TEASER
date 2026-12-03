@@ -7,7 +7,7 @@ Branch: `master` — repo: https://github.com/Kalmeidanot/TEASER.git
 
 ## Hva er dette?
 
-En teaser-landingsside for **PokeDecks** — norsk markedsplass for samlere av Pokémon-byttekort. Siden publiseres midlertidig på `pokedecks.no` og byttes ut med hovedprosjektet ved lansering (sommer 2026).
+En teaser-landingsside for **PokeDecks** — norsk markedsplass for samlere av Pokémon-byttekort. Siden publiseres midlertidig på `pokedecks.no` og byttes ut med hovedprosjektet ved lansering (dato avventes).
 
 Siden er **ren HTML/CSS/JS** — ingen build-steg, ingen dependencies, ingen server å drifte.
 
@@ -223,4 +223,16 @@ Legg inn e-postadressen du vil varsles på. Da får du en e-post for hver nye p�
 
 - Teaser-siden er midlertidig på `pokedecks.no`. Domenet flyttes til hovedprosjektet etter lansering.
 - Hovedprosjektet (selve markedsplassen) er under planlegging — dette repoet er uavhengig av det.
-- Lansering planlagt sommer 2026.
+- Offentlig lanseringsdato avventes.
+
+## Kontrollert statisk kandidat · 2. desember 2026
+
+**Revisjon 3. desember.** Markedsplassens personvernerklæring er 2.1. Eiers daterte tillegg har SHA-256 `851738a3c504549cd25b1c6444e8fde1f631f09e209a9ad65372cd22e40ddc02`. Vilkår for handel er fortsatt 2.0. Begge telefonnumrene og post@pokedecks.no er bekreftet. Påmeldingsmodalen beskriver fortsatt den aktive teaseren.
+
+Dette prosjektet henter fra GitHub og har låst automatisk publisering. En gjennomgang med `[skip netlify]` laster ingen statisk pakke opp. Git-roten er kildekode. Publiser bare den kontrollerte utmappen på det eksisterende prosjektet etter egen godkjenning. Ved manuell opplasting med Netlifys CLI eller API skal prosjekt-ID, publisert deploy, lås og innholdsmanifest avstemmes. Bruk tidligere deploy-ID for rollback. [Netlifys deploymetoder](https://docs.netlify.com/deploy/create-deploys/)
+
+De seks markedsplassdokumentene ligger i `tools/approved-legal.json`, et byteidentisk uttrekk fra hovedprosjektets `app/apps/web/src/pages/approved-legal.json`. Kildehash for eiers Markdown er `944068739b9539ab47a73ca5ccae0e8b3d037d7050ec3f7493f44c3c9ed32432`. Ved oppdatering kjøres `python app/scripts/approved-legal.py --check` i hovedprosjektet. Kopier deretter kontrollert JSON og sammenlign SHA-256 for de to JSON-filene.
+
+Bygg med `python tools/teaser_preview.py <ny-midlertidig-mappe>`. Prøv med `python -m http.server --bind 127.0.0.1 --directory <ny-midlertidig-mappe>`. Åpne alle seks stier direkte og gjennom footeren i mobil- og desktopbredde. Kontroller at skjemaets personvernmodal fortsatt beskriver lanseringsvarsler. Prøven krever ingen innsending. Kontakt og betjening av de to oppgitte telefonnumrene må avstemmes før publisering.
+
+For denne Git-gjennomgangen brukes `[skip netlify]` i siste commit i hver push og i Draft PR-tittelen. Offentlig deploy var låst til `6a1f3d110718780007d7e660` fra master `b58cb23b8431a6a96e7ae1ccaf1c3b537f290b36` ved forrige verifisering. Før publisering kontrollerer nettstedansvarlig gjeldende lås, kildegren, lokale upubliserte endringer, siste deploy-ID, ikrafttredelsesstatus og personverninformasjon. Etter eksplisitt eiervedtak publiseres den godkjente statiske katalogen på eksisterende nettsted. Verifiser deretter anonym HTTP 200, riktig tekst og versjon på alle seks adresser før vilkår og personvern registreres i Vipps-portalen. Ved avvik velges den forrige godkjente deploy-ID-en tilbake i Netlify. Skjemainnsendinger og DNS beholdes. [Netlifys deploydokumentasjon](https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/)
