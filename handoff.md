@@ -1,5 +1,8 @@
 # PokeDecks Teaser — Handoff
 
+**Forslag 05.12.2026 til neste godkjente personvernutgave.** Autobud er utsatt til etter offentlig launch. Kandidaten justerer kun to setninger i markedsplassens personvern § 14. Kildehashene viser de tidligere godkjente dokumentene. Avstem endelig versjonsnummer, ikrafttredelse og godkjenning før eventuell publisering. Vilkårenes betingede beskrivelse gjelder fortsatt.
+
+
 Sist oppdatert: 2026-05-09
 Branch: `master` — repo: https://github.com/Kalmeidanot/TEASER.git
 
